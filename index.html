@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RIKKA'S STUDIO — Independent Creative Studio exploring fashion, culture and brand development.">
+  <title>RIKKA'S STUDIO — Independent Creative Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #F3F0E9;
+      --stone: #E3DED4;
+      --ink: #292722;
+      --muted: #817D74;
+      --wine: #633B38;
+      --line: #D7D1C6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+    }
+
+    .nav {
+      height: 82px;
+      padding: 0 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 17px;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover { color: var(--wine); }
+
+    .lang {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 9px 13px;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      min-height: 680px;
+      padding: 90px 9% 75px;
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 7%;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(65px, 8vw, 112px);
+      line-height: .88;
+      letter-spacing: -3px;
+      margin: 34px 0;
+    }
+
+    .hero h1 em {
+      color: var(--wine);
+    }
+
+    .hero-copy {
+      max-width: 360px;
+      font-size: 13px;
+      line-height: 2;
+      color: #68645C;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 27px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-art {
+      min-height: 475px;
+      background:
+        radial-gradient(ellipse at 55% 35%, #EDE6D8 0%, transparent 44%),
+        linear-gradient(145deg, #D6CFC2, #B7AA98 55%, #E8E1D6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      width: 48%;
+      height: 78%;
+      left: 26%;
+      top: 12%;
+      border-radius: 48% 48% 10% 10%;
+      background: linear-gradient(120deg, #F1EAE0, #B9A998 75%);
+      transform: rotate(-8deg);
+      box-shadow: 35px 25px 70px #67594B33;
+    }
+
+    .hero-art::after {
+      content: "FORM  /  SPACE  /  IDENTITY";
+      position: absolute;
+      bottom: 23px;
+      left: 23px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #5B5046;
+    }
+
+    .art-number {
+      position: absolute;
+      right: 22px;
+      top: 20px;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    section { padding: 110px 9%; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 17px;
+      margin-bottom: 45px;
+    }
+
+    .section-head h2 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .section-head span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 10%;
+      align-items: start;
+    }
+
+    .intro h2 {
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: .98;
+      margin: 0;
+    }
+
+    .intro p {
+      font-size: 14px;
+      line-height: 2.1;
+      max-width: 510px;
+      color: #68645C;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .project-visual {
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .project-visual.one {
+      background: linear-gradient(145deg, #D9D2C7, #AFA397);
+    }
+
+    .project-visual.two {
+      background: linear-gradient(145deg, #E8E1D6, #C6B6A8);
+    }
+
+    .project-visual.one::before {
+      content: "";
+      width: 42%;
+      height: 72%;
+      border-radius: 45% 45% 5% 5%;
+      background: linear-gradient(110deg, #EDE7DD, #8F8175);
+      transform: rotate(-8deg);
+      box-shadow: 20px 25px 50px #29272230;
+    }
+
+    .project-visual.two::before {
+      content: "";
+      width: 52%;
+      height: 57%;
+      border: 1px solid #76675A;
+      transform: rotate(-10deg);
+      box-shadow: 22px 22px 0 #E8DED1;
+    }
+
+    .project-visual span {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .project-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+    }
+
+    .project-info h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .project-info p {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .philosophy {
+      background: var(--stone);
+      text-align: center;
+      padding: 125px 12%;
+    }
+
+    .philosophy h2 {
+      font-size: clamp(49px, 7vw, 86px);
+      line-height: .95;
+      margin: 35px 0;
+    }
+
+    .philosophy p {
+      font-size: 13px;
+      line-height: 2;
+      max-width: 560px;
+      margin: auto;
+      color: #68645C;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 8%;
+    }
+
+    .service {
+      border-bottom: 1px solid var(--line);
+      padding: 23px 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+    }
+
+    .service small {
+      display: block;
+      font: 10px "DM Sans", sans-serif;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .contact {
+      background: var(--ink);
+      color: var(--ivory);
+      text-align: center;
+      padding: 115px 8%;
+    }
+
+    .contact h2 {
+      font-size: clamp(48px, 8vw, 90px);
+      line-height: .9;
+      margin: 35px 0;
+    }
+
+    .contact .eyebrow { color: #BEB6AA; }
+
+    .contact a {
+      display: inline-block;
+      margin-top: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #BEB6AA;
+      font-size: 12px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #BEB6AA;
+      border-top: 1px solid #57534B;
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    [data-zh] { display: none; }
+    body.zh [data-en] { display: none; }
+    body.zh [data-zh] { display: revert; }
+
+    @media(max-width: 700px) {
+      .nav {
+        height: 70px;
+        padding: 0 5%;
+      }
+
+      .nav-links a { display: none; }
+      .hero {
+        min-height: auto;
+        padding: 75px 7% 55px;
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero h1 { font-size: 75px; }
+      .hero-art { min-height: 390px; }
+      section { padding: 80px 7%; }
+      .intro { grid-template-columns: 1fr; gap: 20px; }
+      .projects { grid-template-columns: 1fr; gap: 15px; }
+      .project-visual { height: 340px; }
+      .philosophy { padding: 90px 8%; }
+      .services { grid-template-columns: 1fr; }
+      footer { gap: 12px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <a class="logo" href="#">RIKKA'S STUDIO</a>
+
+    <nav class="nav-links">
+      <a href="#about" data-en>ABOUT</a>
+      <a href="#about" data-zh>关于</a>
+      <a href="#work" data-en>PORTFOLIO</a>
+      <a href="#work" data-zh>作品</a>
+      <a href="#services" data-en>SERVICES</a>
+      <a href="#services" data-zh>服务</a>
+      <a href="#contact" data-en>CONTACT</a>
+      <a href="#contact" data-zh>联系</a>
+      <button class="lang" onclick="toggleLanguage()">EN / 中文</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">INDEPENDENT CREATIVE STUDIO · 2026</div>
+
+        <h1 class="serif" data-en>
+          A SPACE<br>FOR CREATIVE<br><em>THINKING.</em>
+        </h1>
+        <h1 class="serif" data-zh>
+          创意<br>始于<br><em>观察。</em>
+        </h1>
+
+        <p class="hero-copy" data-en>
+          An independent creative practice exploring the relationship
+          between fashion, aesthetics, culture and brand identity.
+        </p>
+        <p class="hero-copy" data-zh>
+          一个探索时尚、审美、文化与品牌身份之间关系的独立创意实践。
+        </p>
+
+        <a class="text-link" href="#work" data-en>EXPLORE SELECTED WORKS ↗</a>
+        <a class="text-link" href="#work" data-zh>探索精选作品 ↗</a>
+      </div>
+
+      <div class="hero-art">
+        <span class="art-number">RS — 001</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-head">
+        <h2 data-en>01 / INTRODUCTION</h2>
+        <h2 data-zh>01 / 关于工作室</h2>
+        <span>ABOUT</span>
+      </div>
+
+      <div class="intro">
+        <h2 class="serif" data-en>Independent<br>Creative<br>Practice.</h2>
+        <h2 class="serif" data-zh>独立的<br>创意<br>实践。</h2>
+
+        <div>
+          <p data-en>
+            RIKKA'S STUDIO is an independent creative practice
+            with a background in fashion design and brand development.
+            It explores ideas, aesthetics and the evolving language
+            of contemporary brands.
+          </p>
+          <p data-zh>
+            RIKKA'S STUDIO 是一个以服装设计与品牌开发为基础的独立创意实践。
+            我们关注创意概念、审美表达，以及当代品牌不断演变的视觉与文化语言。
+          </p>
+          <p data-en>
+            Our approach begins with observation, develops through
+            research and takes shape through creative direction.
+          </p>
+          <p data-zh>
+            从观察出发，通过研究建立思路，最终以创意方向形成独特的品牌表达。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <h2 data-en>02 / SELECTED WORKS</h2>
+        <h2 data-zh>02 / 精选项目</h2>
+        <span>PORTFOLIO</span>
+      </div>
+
+      <div class="projects">
+        <article>
+          <div class="project-visual one">
+            <span>FASHION / FORM / MATERIAL</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Fashion & Design</h3>
+              <p data-en>Collection Development · Design Research</p>
+              <p data-zh>系列开发 · 设计研究</p>
+            </div>
+            <span>01</span>
+          </div>
+        </article>
+
+        <article>
+          <div class="project-visual two">
+            <span>BRAND / IMAGE / CULTURE</span>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Brand Development</h3>
+              <p data-en>Brand Concepts · Creative Research</p>
+              <p data-zh>品牌概念 · 创意研究</p>
+            </div>
+            <span>02</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="philosophy">
+      <div class="eyebrow">03 / CREATIVE PHILOSOPHY</div>
+      <h2 class="serif" data-en>Beyond Products.<br>Into Perspectives.</h2>
+      <h2 class="serif" data-zh>不止于产品，<br>更在于视角。</h2>
+      <p data-en>
+        Creative thinking is not only about what we make,
+        but also about how we observe, interpret and connect
+        the world around us.
+      </p>
+      <p data-zh>
+        创意不仅关乎我们创造什么，也关乎我们如何观察、
+        理解并连接身边的世界。
+      </p>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <h2 data-en>04 / WHAT I DO</h2>
+        <h2 data-zh>04 / 服务方向</h2>
+        <span>SERVICES</span>
+      </div>
+
+      <div class="services">
+        <div class="service">
+          Brand Concept & Positioning
+          <small data-zh>品牌概念与定位</small>
+          <small data-en>品牌概念与定位</small>
+        </div>
+        <div class="service">
+          Creative Direction
+          <small>创意方向与视觉指导</small>
+        </div>
+        <div class="service">
+          Collection Development
+          <small>系列企划与产品开发</small>
+        </div>
+        <div class="service">
+          Brand Aesthetic Consulting
+          <small>品牌审美与创意顾问</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="eyebrow">05 / CONTACT & COLLABORATION</div>
+      <h2 class="serif" data-en>
+        LET'S CREATE<br>SOMETHING<br>MEANINGFUL.
+      </h2>
+      <h2 class="serif" data-zh>
+        一起创造<br>有意义的<br>作品。
+      </h2>
+      <a href="mailto:hello@example.com">
+        EMAIL FOR COLLABORATION ↗
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span>RIKKA'S STUDIO © 2026</span>
+    <span>FASHION · CULTURE · CREATIVE DIRECTION</span>
+    <span>INDEPENDENT CREATIVE PRACTICE</span>
+  </footer>
+
+  <script>
+    function toggleLanguage() {
+      document.body.classList.toggle("zh");
+      document.documentElement.lang =
+        document.body.classList.contains("zh") ? "zh-CN" : "en";
+    }
+  </script>
+</body>
+</html>
