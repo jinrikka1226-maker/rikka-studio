@@ -13,12 +13,15 @@
 
   <style>
     :root {
-      --ivory: #F3F0E9;
-      --stone: #E3DED4;
-      --ink: #292722;
-      --muted: #817D74;
-      --wine: #633B38;
-      --line: #D7D1C6;
+      --ivory: #E7E7E5;
+      --stone: #D7D6D3;
+      --ink: #39373D;
+      --muted: #858188;
+      --wine: #7770A5;
+      --line: #CBC9CB;
+      --iris: #7770A5;
+      --iris-light: #A69DBD;
+      --paper: #E7E7E5;
     }
 
     * { box-sizing: border-box; }
@@ -31,7 +34,18 @@
       color: var(--ink);
       font-family: "DM Sans", sans-serif;
     }
-
+    
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+    
     a { color: inherit; text-decoration: none; }
 
     button {
@@ -120,17 +134,20 @@
       letter-spacing: 1.5px;
     }
 
-    .hero-art {
-      min-height: 475px;
-      background:
-        radial-gradient(ellipse at 55% 35%, #EDE6D8 0%, transparent 44%),
-        linear-gradient(145deg, #D6CFC2, #B7AA98 55%, #E8E1D6);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+ .hero-art {
+  min-height: 475px;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #F0EFF0 0%,
+    #E1E0E2 48%,
+    #D4D2D5 100%
+  );
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
     .hero-art::before {
       content: "";
@@ -154,7 +171,45 @@
       letter-spacing: 2px;
       color: #5B5046;
     }
+    
+.iris-symbol {
+  width: 72%;
+  max-width: 360px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 20px #7770A522);
+  animation: irisFloat 8s ease-in-out infinite;
+}
 
+.iris-symbol path {
+  stroke: #7770A5;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iris-symbol .petal-light {
+  fill: #A69DBD;
+  fill-opacity: .24;
+}
+
+.iris-symbol .petal-dark {
+  fill: #7770A5;
+  fill-opacity: .14;
+}
+
+.iris-symbol .petal-line {
+  fill: none;
+}
+
+@keyframes irisFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
     .art-number {
       position: absolute;
       right: 22px;
@@ -420,9 +475,22 @@
         <a class="text-link" href="#work" data-zh>探索精选作品 ↗</a>
       </div>
 
-      <div class="hero-art">
-        <span class="art-number">RS — 001</span>
-      </div>
+      
+<div class="hero-art">
+  <span class="art-number">RS — 001</span>
+
+  <svg class="iris-symbol" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" aria-label="Abstract iris flower symbol">
+    <path class="petal-light" d="M200 220 C155 175 115 105 175 38 C213 81 222 148 200 220Z"/>
+    <path class="petal-dark" d="M200 220 C245 175 285 105 225 38 C187 81 178 148 200 220Z"/>
+    <path class="petal-light" d="M200 220 C128 181 45 166 39 235 C93 275 153 261 200 220Z"/>
+    <path class="petal-dark" d="M200 220 C272 181 355 166 361 235 C307 275 247 261 200 220Z"/>
+    <path class="petal-light" d="M200 220 C165 268 129 337 200 401 C271 337 235 268 200 220Z"/>
+    <path class="petal-line" d="M200 220 C192 164 195 95 175 38 M200 220 C208 164 205 95 225 38 M200 220 C150 213 91 206 39 235 M200 220 C250 213 309 206 361 235 M200 220 C185 279 177 346 200 401"/>
+    <path class="petal-line" d="M200 220 C175 245 171 270 169 298 M200 220 C225 245 229 270 231 298" opacity=".6"/>
+    <circle cx="200" cy="220" r="4" fill="#7770A5"/>
+  </svg>
+</div>
+
     </div>
 
     <section id="about">
