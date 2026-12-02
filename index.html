@@ -624,7 +624,28 @@ body::before {
         padding: 0 5%;
       }
 
-      .nav-links a { display: none; }
+      .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 9px;
+}
+
+.nav-links a {
+  display: inline;
+}
+
+.logo {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.lang {
+  padding: 6px 8px;
+  font-size: 9px;
+}
       
 .hero-editorial {
   min-height: auto;
